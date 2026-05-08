@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block page_title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Order Summary</h5>
+        <a href="{% url 'order_pdf_slip' order.pk %}" class="btn btn-danger btn-sm">Download PDF Slip</a>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Customer:</strong> {{ order.customer.name }}</p>
+                <p><strong>Phone:</strong> {{ order.customer.phone }}</p>
+                <p><strong>Category:</strong> {{ order.get_category_display }}</p>
+                <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Order Date:</strong> {{ order.order_date }}</p>
+                <p><strong>Delivery Date:</strong> {{ order.delivery_date }}</p>
+                <p><strong>Total:</strong> {{ order.total_amount }}</p>
+                <p><strong>Paid:</strong> {{ order.paid_amount }}</p>
+                <p><strong>Remaining:</strong> {{ order.remaining_amount }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header"><h6 class="mb-0">Measurements</h6></div>
+    <div class="card-body">
+        {% if order.category == 'shalwar_kameez' and measurements %}
+            <p>Chest: {{ measurements.chest }} | Shoulder: {{ measurements.shoulder }} | Sleeve: {{ measurements.sleeve_length }}</p>
+            <p>Kameez Length: {{ measurements.kameez_length }} | Shalwar Length: {{ measurements.shalwar_length }}</p>
+        {% elif order.category == 'pant_coat' and measurements %}
+            <p>Chest: {{ measurements.chest }} | Waist: {{ measurements.waist }}</p>
+            <p>Coat Length: {{ measurements.coat_length }} | Pant Length: {{ measurements.pant_length }}</p>
+        {% elif order.category == 'dulha_dress' and measurements %}
+            <p>Chest: {{ measurements.chest }} | Waist: {{ measurements.waist }} | Sherwani Length: {{ measurements.sherwani_length }}</p>
+        {% else %}
+            <p class="text-muted mb-0">No measurements found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

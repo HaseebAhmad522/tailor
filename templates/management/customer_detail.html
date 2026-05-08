@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block page_title %}Customer History{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-header"><h5 class="mb-0">Customer History</h5></div>
+    <div class="card-body">
+        <p><strong>Name:</strong> {{ customer.name }}</p>
+        <p><strong>Phone:</strong> {{ customer.phone }}</p>
+        <p><strong>Address:</strong> {{ customer.address }}</p>
+    </div>
+</div>
+<div class="card shadow-sm border-0">
+    <div class="card-header"><h6 class="mb-0">Orders</h6></div>
+    <div class="card-body">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Category</th><th>Status</th><th>Delivery</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.get_category_display }}</td>
+                    <td>{{ order.get_status_display }}</td>
+                    <td>{{ order.delivery_date }}</td>
+                    <td>{{ order.total_amount }}</td>
+                    <td>{{ order.paid_amount }}</td>
+                    <td>{{ order.remaining_amount }}</td>
+                    <td><a href="{% url 'order_detail' order.pk %}" class="btn btn-outline-primary btn-sm">View</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center">No orders yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

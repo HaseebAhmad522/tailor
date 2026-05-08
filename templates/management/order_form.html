@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block page_title %}Create Order{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-header"><h5 class="mb-0">Create New Order</h5></div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="row">
+                <div class="col-md-6 mb-2">{{ form.customer.label_tag }} {{ form.customer }}</div>
+                <div class="col-md-6 mb-2">{{ form.category.label_tag }} {{ form.category }}</div>
+                <div class="col-md-4 mb-2">{{ form.status.label_tag }} {{ form.status }}</div>
+                <div class="col-md-4 mb-2">{{ form.total_amount.label_tag }} {{ form.total_amount }}</div>
+                <div class="col-md-4 mb-2">{{ form.paid_amount.label_tag }} {{ form.paid_amount }}</div>
+                <div class="col-md-6 mb-2">{{ form.payment_method.label_tag }} {{ form.payment_method }}</div>
+                <div class="col-md-6 mb-2">{{ form.delivery_date.label_tag }} {{ form.delivery_date }}</div>
+            </div>
+            <hr>
+            <h6>Measurements</h6>
+            <div id="sk" class="d-none">
+                <div class="row">
+                    <div class="col-md-4 mb-2">{{ form.sk_chest.label_tag }} {{ form.sk_chest }} {{ form.sk_chest.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_shoulder.label_tag }} {{ form.sk_shoulder }} {{ form.sk_shoulder.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_sleeve_length.label_tag }} {{ form.sk_sleeve_length }} {{ form.sk_sleeve_length.errors }}</div>
+                    <div class="col-md-6 mb-2">{{ form.sk_kameez_length.label_tag }} {{ form.sk_kameez_length }} {{ form.sk_kameez_length.errors }}</div>
+                    <div class="col-md-6 mb-2">{{ form.sk_shalwar_length.label_tag }} {{ form.sk_shalwar_length }} {{ form.sk_shalwar_length.errors }}</div>
+                </div>
+            </div>
+            <div id="pc" class="d-none">
+                <div class="row">
+                    <div class="col-md-3 mb-2">{{ form.pc_chest.label_tag }} {{ form.pc_chest }} {{ form.pc_chest.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.pc_waist.label_tag }} {{ form.pc_waist }} {{ form.pc_waist.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.pc_coat_length.label_tag }} {{ form.pc_coat_length }} {{ form.pc_coat_length.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.pc_pant_length.label_tag }} {{ form.pc_pant_length }} {{ form.pc_pant_length.errors }}</div>
+                </div>
+            </div>
+            <div id="dd" class="d-none">
+                <div class="row">
+                    <div class="col-md-4 mb-2">{{ form.dd_chest.label_tag }} {{ form.dd_chest }} {{ form.dd_chest.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.dd_waist.label_tag }} {{ form.dd_waist }} {{ form.dd_waist.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.dd_sherwani_length.label_tag }} {{ form.dd_sherwani_length }} {{ form.dd_sherwani_length.errors }}</div>
+                </div>
+            </div>
+            <button class="btn btn-success" type="submit">Save Order</button>
+            <a href="{% url 'order_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const category = document.getElementById('id_category');
+  function toggle() {
+    const value = category ? category.value : '';
+    document.getElementById('sk').classList.add('d-none');
+    document.getElementById('pc').classList.add('d-none');
+    document.getElementById('dd').classList.add('d-none');
+    if (value === 'shalwar_kameez') document.getElementById('sk').classList.remove('d-none');
+    if (value === 'pant_coat') document.getElementById('pc').classList.remove('d-none');
+    if (value === 'dulha_dress') document.getElementById('dd').classList.remove('d-none');
+  }
+  if (category) category.addEventListener('change', toggle);
+  toggle();
+})();
+</script>
+{% endblock %}

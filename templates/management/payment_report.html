@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block page_title %}Payments Report{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-header"><strong>Filter Payments</strong></div>
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-3">
+                <label class="form-label">Week Start (manual)</label>
+                <input type="date" name="week_start" value="{{ week_start }}" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Week End (manual)</label>
+                <input type="date" name="week_end" value="{{ week_end }}" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Month (manual)</label>
+                <input type="month" name="month" value="{{ month }}" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Year (manual)</label>
+                <input type="number" name="year" value="{{ year }}" class="form-control" placeholder="2026" min="2000" max="2100">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Delivery Start Date</label>
+                <input type="date" name="start_date" value="{{ start_date }}" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Delivery End Date</label>
+                <input type="date" name="end_date" value="{{ end_date }}" class="form-control">
+            </div>
+            <div class="col-md-3 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
+                <a href="{% url 'payment_report' %}" class="btn btn-outline-secondary w-100">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4"><div class="card shadow-sm border-0"><div class="card-body"><small class="text-muted">Sales Count</small><h4>{{ order_count }}</h4></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0"><div class="card-body"><small class="text-muted">Total Sales Amount</small><h4>{{ sales_total }}</h4></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0"><div class="card-body"><small class="text-muted">Received Payment</small><h4>{{ received_total }}</h4></div></div></div>
+</div>
+
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-header"><strong>Payment & Sales Graph (Delivery Date)</strong></div>
+    <div class="card-body">
+        <canvas id="paymentChart" height="90"></canvas>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-header"><strong>Date-wise Sales & Payment Records</strong></div>
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Paid</th>
+                    <th>Remaining</th>
+                    <th>Method</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.delivery_date|date:"Y-m-d" }}</td>
+                    <td>{{ order.customer.name }}</td>
+                    <td>{{ order.get_category_display }}</td>
+                    <td>{{ order.get_status_display }}</td>
+                    <td>{{ order.total_amount }}</td>
+                    <td>{{ order.paid_amount }}</td>
+                    <td>{{ order.remaining_amount }}</td>
+                    <td>{{ order.get_payment_method_display }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center">No payment records found for selected filter.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header"><strong>Weekly Summary</strong></div>
+            <div class="card-body table-responsive">
+                <table class="table table-sm">
+                    <thead><tr><th>Week</th><th>Sales</th><th>Received</th></tr></thead>
+                    <tbody>
+                        {% for row in weekly_data %}
+                        <tr><td>{{ row.period|date:"Y-m-d" }}</td><td>{{ row.order_count }}</td><td>{{ row.paid_total }}</td></tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center">No weekly data.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header"><strong>Monthly Summary</strong></div>
+            <div class="card-body table-responsive">
+                <table class="table table-sm">
+                    <thead><tr><th>Month</th><th>Sales</th><th>Received</th></tr></thead>
+                    <tbody>
+                        {% for row in monthly_data %}
+                        <tr><td>{{ row.period|date:"Y-m" }}</td><td>{{ row.order_count }}</td><td>{{ row.paid_total }}</td></tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center">No monthly data.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header"><strong>Yearly Summary</strong></div>
+            <div class="card-body table-responsive">
+                <table class="table table-sm">
+                    <thead><tr><th>Year</th><th>Sales</th><th>Received</th></tr></thead>
+                    <tbody>
+                        {% for row in yearly_data %}
+                        <tr><td>{{ row.period|date:"Y" }}</td><td>{{ row.order_count }}</td><td>{{ row.paid_total }}</td></tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center">No yearly data.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const labels = {{ chart_labels_json|safe }};
+const paidSeries = {{ chart_paid_json|safe }};
+const salesSeries = {{ chart_sales_json|safe }};
+const ctx = document.getElementById("paymentChart");
+new Chart(ctx, {
+  type: "line",
+  data: {
+    labels: labels,
+    datasets: [
+      { label: "Received Payment", data: paidSeries, borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.15)", tension: 0.25, fill: true },
+      { label: "Total Sales", data: salesSeries, borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.15)", tension: 0.25, fill: true }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: "top" } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+</script>
+{% endblock %}

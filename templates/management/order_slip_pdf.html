@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
+        h2, h4 { margin: 0 0 8px 0; }
+        .section { margin-bottom: 14px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #333; padding: 6px; text-align: left; }
+        .muted { color: #555; }
+    </style>
+</head>
+<body>
+    <h2>Tailor Order Slip</h2>
+    <p class="muted">Order ID: {{ order.id }}</p>
+
+    <div class="section">
+        <h4>Customer Info</h4>
+        <table>
+            <tr><th>Name</th><td>{{ order.customer.name }}</td></tr>
+            <tr><th>Phone</th><td>{{ order.customer.phone }}</td></tr>
+            <tr><th>Address</th><td>{{ order.customer.address }}</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h4>Order Info</h4>
+        <table>
+            <tr><th>Category</th><td>{{ order.get_category_display }}</td></tr>
+            <tr><th>Status</th><td>{{ order.get_status_display }}</td></tr>
+            <tr><th>Payment</th><td>{{ order.get_payment_method_display }}</td></tr>
+            <tr><th>Total</th><td>{{ order.total_amount }}</td></tr>
+            <tr><th>Paid</th><td>{{ order.paid_amount }}</td></tr>
+            <tr><th>Remaining</th><td>{{ order.remaining_amount }}</td></tr>
+            <tr><th>Delivery Date</th><td>{{ order.delivery_date }}</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h4>Measurements</h4>
+        {% if order.category == 'shalwar_kameez' and measurements %}
+        <table>
+            <tr><th>Chest</th><td>{{ measurements.chest }}</td></tr>
+            <tr><th>Shoulder</th><td>{{ measurements.shoulder }}</td></tr>
+            <tr><th>Sleeve Length</th><td>{{ measurements.sleeve_length }}</td></tr>
+            <tr><th>Kameez Length</th><td>{{ measurements.kameez_length }}</td></tr>
+            <tr><th>Shalwar Length</th><td>{{ measurements.shalwar_length }}</td></tr>
+        </table>
+        {% elif order.category == 'pant_coat' and measurements %}
+        <table>
+            <tr><th>Chest</th><td>{{ measurements.chest }}</td></tr>
+            <tr><th>Waist</th><td>{{ measurements.waist }}</td></tr>
+            <tr><th>Coat Length</th><td>{{ measurements.coat_length }}</td></tr>
+            <tr><th>Pant Length</th><td>{{ measurements.pant_length }}</td></tr>
+        </table>
+        {% elif order.category == 'dulha_dress' and measurements %}
+        <table>
+            <tr><th>Chest</th><td>{{ measurements.chest }}</td></tr>
+            <tr><th>Waist</th><td>{{ measurements.waist }}</td></tr>
+            <tr><th>Sherwani Length</th><td>{{ measurements.sherwani_length }}</td></tr>
+        </table>
+        {% else %}
+        <p>No measurements found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
