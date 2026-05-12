@@ -4,7 +4,16 @@
 
 {% block content %}
 <div class="card shadow-sm border-0 mb-3">
-    <div class="card-header"><h5 class="mb-0">Customer History</h5></div>
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Customer History</h5>
+        <div>
+            <a href="{% url 'customer_edit' customer.pk %}" class="btn btn-outline-secondary btn-sm me-1">Edit</a>
+            <form method="post" action="{% url 'customer_delete' customer.pk %}" class="d-inline" onsubmit="return confirm('Delete this customer?');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+        </div>
+    </div>
     <div class="card-body">
         <p><strong>Name:</strong> {{ customer.name }}</p>
         <p><strong>Phone:</strong> {{ customer.phone }}</p>

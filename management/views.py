@@ -122,7 +122,31 @@ def customer_add(request):
             return redirect("customer_detail", pk=customer.pk)
     else:
         form = CustomerForm()
-    return render(request, "management/customer_form.html", {"form": form})
+    return render(request, "management/customer_form.html", {"form": form, "title": "Add Customer"})
+
+
+@login_required
+def customer_edit(request, pk):
+    customer = get_object_or_404(Customer, pk=pk)
+    if request.method == "POST":
+        form = CustomerForm(request.POST, instance=customer)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Customer updated successfully.")
+            return redirect("customer_detail", pk=customer.pk)
+    else:
+        form = CustomerForm(instance=customer)
+    return render(request, "management/customer_form.html", {"form": form, "title": "Edit Customer"})
+
+
+@login_required
+def customer_delete(request, pk):
+    customer = get_object_or_404(Customer, pk=pk)
+    if request.method == "POST":
+        customer.delete()
+        messages.success(request, "Customer deleted successfully.")
+        return redirect("customer_list")
+    return redirect("customer_detail", pk=pk)
 
 
 @login_required
@@ -136,42 +160,115 @@ def order_list(request):
     return render(request, "management/order_list.html", {"orders": Order.objects.select_related("customer").all()})
 
 
+def _save_order_measurements(order, form):
+    category = form.cleaned_data["category"]
+    if category != "shalwar_kameez":
+        ShalwarKameez.objects.filter(order=order).delete()
+    if category != "pant_coat":
+        PantCoat.objects.filter(order=order).delete()
+    if category != "dulha_dress":
+        DulhaDress.objects.filter(order=order).delete()
+
+    if category == "shalwar_kameez":
+        ShalwarKameez.objects.update_or_create(
+            order=order,
+            defaults={
+                "chest": form.cleaned_data["sk_chest"],
+                "shoulder": form.cleaned_data["sk_shoulder"],
+                "sleeve_length": form.cleaned_data["sk_sleeve_length"],
+                "kameez_length": form.cleaned_data["sk_kameez_length"],
+                "shalwar_length": form.cleaned_data["sk_shalwar_length"],
+            },
+        )
+    elif category == "pant_coat":
+        PantCoat.objects.update_or_create(
+            order=order,
+            defaults={
+                "chest": form.cleaned_data["pc_chest"],
+                "waist": form.cleaned_data["pc_waist"],
+                "coat_length": form.cleaned_data["pc_coat_length"],
+                "pant_length": form.cleaned_data["pc_pant_length"],
+            },
+        )
+    elif category == "dulha_dress":
+        DulhaDress.objects.update_or_create(
+            order=order,
+            defaults={
+                "chest": form.cleaned_data["dd_chest"],
+                "waist": form.cleaned_data["dd_waist"],
+                "sherwani_length": form.cleaned_data["dd_sherwani_length"],
+            },
+        )
+
+
 @login_required
 def order_add(request):
     if request.method == "POST":
         form = OrderForm(request.POST)
         if form.is_valid():
             order = form.save()
-            category = form.cleaned_data["category"]
-            if category == "shalwar_kameez":
-                ShalwarKameez.objects.create(
-                    order=order,
-                    chest=form.cleaned_data["sk_chest"],
-                    shoulder=form.cleaned_data["sk_shoulder"],
-                    sleeve_length=form.cleaned_data["sk_sleeve_length"],
-                    kameez_length=form.cleaned_data["sk_kameez_length"],
-                    shalwar_length=form.cleaned_data["sk_shalwar_length"],
-                )
-            elif category == "pant_coat":
-                PantCoat.objects.create(
-                    order=order,
-                    chest=form.cleaned_data["pc_chest"],
-                    waist=form.cleaned_data["pc_waist"],
-                    coat_length=form.cleaned_data["pc_coat_length"],
-                    pant_length=form.cleaned_data["pc_pant_length"],
-                )
-            else:
-                DulhaDress.objects.create(
-                    order=order,
-                    chest=form.cleaned_data["dd_chest"],
-                    waist=form.cleaned_data["dd_waist"],
-                    sherwani_length=form.cleaned_data["dd_sherwani_length"],
-                )
+            _save_order_measurements(order, form)
             messages.success(request, "Order created successfully.")
             return redirect("order_detail", pk=order.pk)
     else:
         form = OrderForm()
-    return render(request, "management/order_form.html", {"form": form})
+    return render(request, "management/order_form.html", {"form": form, "title": "Create Order"})
+
+
+@login_required
+def order_edit(request, pk):
+    order = get_object_or_404(Order, pk=pk)
+    if request.method == "POST":
+        form = OrderForm(request.POST, instance=order)
+        if form.is_valid():
+            order = form.save()
+            _save_order_measurements(order, form)
+            messages.success(request, "Order updated successfully.")
+            return redirect("order_detail", pk=order.pk)
+    else:
+        initial = {}
+        try:
+            sk = order.shalwar_kameez
+            initial.update({
+                "sk_chest": sk.chest,
+                "sk_shoulder": sk.shoulder,
+                "sk_sleeve_length": sk.sleeve_length,
+                "sk_kameez_length": sk.kameez_length,
+                "sk_shalwar_length": sk.shalwar_length,
+            })
+        except ShalwarKameez.DoesNotExist:
+            pass
+        try:
+            pc = order.pant_coat
+            initial.update({
+                "pc_chest": pc.chest,
+                "pc_waist": pc.waist,
+                "pc_coat_length": pc.coat_length,
+                "pc_pant_length": pc.pant_length,
+            })
+        except PantCoat.DoesNotExist:
+            pass
+        try:
+            dd = order.dulha_dress
+            initial.update({
+                "dd_chest": dd.chest,
+                "dd_waist": dd.waist,
+                "dd_sherwani_length": dd.sherwani_length,
+            })
+        except DulhaDress.DoesNotExist:
+            pass
+        form = OrderForm(instance=order, initial=initial)
+    return render(request, "management/order_form.html", {"form": form, "title": "Edit Order"})
+
+
+@login_required
+def order_delete(request, pk):
+    order = get_object_or_404(Order, pk=pk)
+    if request.method == "POST":
+        order.delete()
+        messages.success(request, "Order deleted successfully.")
+        return redirect("order_list")
+    return redirect("order_detail", pk=pk)
 
 
 @login_required
@@ -199,6 +296,10 @@ def order_pdf_slip(request, pk):
         measurements = getattr(order, "dulha_dress", None)
 
     lines = [
+        "ABC Tailor Shop",
+        "Address: ABC Address",
+        "Mobile Number: 0300-1234567",
+        "",
         "Tailor Order Slip",
         f"Order ID: {order.id}",
         "",
@@ -206,6 +307,7 @@ def order_pdf_slip(request, pk):
         f"Phone: {order.customer.phone}",
         f"Category: {order.get_category_display()}",
         f"Status: {order.get_status_display()}",
+        f"Order Date: {order.order_date}",
         f"Delivery Date: {order.delivery_date}",
         "",
         f"Total: {order.total_amount}",
@@ -215,10 +317,12 @@ def order_pdf_slip(request, pk):
         "Measurements:",
     ]
     if measurements:
+        measurement_fields = []
         for field_name, value in measurements.__dict__.items():
             if field_name.startswith("_") or field_name in {"id", "order_id"}:
                 continue
-            lines.append(f"- {field_name.replace('_', ' ').title()}: {value}")
+            measurement_fields.append(f"{field_name.replace('_', ' ').title()}: {value}")
+        lines.append(" | ".join(measurement_fields))
     else:
         lines.append("No measurements available.")
 
@@ -229,37 +333,15 @@ def order_pdf_slip(request, pk):
 
 @login_required
 def payment_report(request):
-    start_date = request.GET.get("start_date", "").strip()
-    end_date = request.GET.get("end_date", "").strip()
-    week_start = request.GET.get("week_start", "").strip()
-    week_end = request.GET.get("week_end", "").strip()
-    month = request.GET.get("month", "").strip()
-    year = request.GET.get("year", "").strip()
+    customer_id = request.GET.get("customer_id", "").strip()
+    period = request.GET.get("period", "daily").strip().lower()
 
+    customers = Customer.objects.order_by("name")
     orders = Order.objects.select_related("customer").all()
 
-    if week_start:
-        orders = orders.filter(delivery_date__gte=week_start)
-    if week_end:
-        orders = orders.filter(delivery_date__lte=week_end)
+    if customer_id:
+        orders = orders.filter(customer_id=customer_id)
 
-    if month:
-        try:
-            month_year, month_number = month.split("-")
-            orders = orders.filter(delivery_date__year=int(month_year), delivery_date__month=int(month_number))
-        except (TypeError, ValueError):
-            pass
-
-    if year:
-        try:
-            orders = orders.filter(delivery_date__year=int(year))
-        except ValueError:
-            pass
-
-    if start_date:
-        orders = orders.filter(delivery_date__gte=start_date)
-    if end_date:
-        orders = orders.filter(delivery_date__lte=end_date)
 
     summary = orders.aggregate(
         received_total=Sum("paid_amount"),
@@ -292,14 +374,45 @@ def payment_report(request):
         .order_by("delivery_date")
     )
 
+    if period == "weekly":
+        progress_data = (
+            orders.annotate(period=TruncWeek("delivery_date"))
+            .values("period")
+            .annotate(paid_total=Sum("paid_amount"))
+            .order_by("period")
+        )
+        progress_labels = [row["period"].strftime("%Y-%m-%d") for row in progress_data]
+    elif period == "monthly":
+        progress_data = (
+            orders.annotate(period=TruncMonth("delivery_date"))
+            .values("period")
+            .annotate(paid_total=Sum("paid_amount"))
+            .order_by("period")
+        )
+        progress_labels = [row["period"].strftime("%Y-%m") for row in progress_data]
+    elif period == "yearly":
+        progress_data = (
+            orders.annotate(period=TruncYear("delivery_date"))
+            .values("period")
+            .annotate(paid_total=Sum("paid_amount"))
+            .order_by("period")
+        )
+        progress_labels = [row["period"].strftime("%Y") for row in progress_data]
+    else:
+        progress_data = (
+            orders.values("delivery_date")
+            .annotate(paid_total=Sum("paid_amount"))
+            .order_by("delivery_date")
+        )
+        progress_labels = [row["delivery_date"].strftime("%Y-%m-%d") for row in progress_data]
+
+    progress_amounts = [float(row["paid_total"] or 0) for row in progress_data]
+
     context = {
         "orders": orders.order_by("-order_date"),
-        "start_date": start_date,
-        "end_date": end_date,
-        "week_start": week_start,
-        "week_end": week_end,
-        "month": month,
-        "year": year,
+        "customers": customers,
+        "customer_id": customer_id,
+        "period": period,
         "received_total": summary["received_total"] or 0,
         "sales_total": summary["sales_total"] or 0,
         "order_count": summary["order_count"] or 0,
@@ -309,5 +422,7 @@ def payment_report(request):
         "chart_labels_json": json.dumps([row["delivery_date"].strftime("%Y-%m-%d") for row in daily_chart_data]),
         "chart_paid_json": json.dumps([float(row["paid_total"] or 0) for row in daily_chart_data]),
         "chart_sales_json": json.dumps([float(row["sales_total"] or 0) for row in daily_chart_data]),
+        "progress_labels_json": json.dumps(progress_labels),
+        "progress_amount_json": json.dumps(progress_amounts),
     }
     return render(request, "management/payment_report.html", context)

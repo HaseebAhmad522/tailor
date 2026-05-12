@@ -22,7 +22,14 @@
                     <td>{{ order.paid_amount }}</td>
                     <td>{{ order.remaining_amount }}</td>
                     <td>{{ order.delivery_date }}</td>
-                    <td><a href="{% url 'order_detail' order.pk %}" class="btn btn-outline-primary btn-sm">View</a></td>
+                    <td>
+                        <a href="{% url 'order_detail' order.pk %}" class="btn btn-outline-primary btn-sm me-1">View</a>
+                        <a href="{% url 'order_edit' order.pk %}" class="btn btn-outline-secondary btn-sm me-1">Edit</a>
+                        <form method="post" action="{% url 'order_delete' order.pk %}" class="d-inline" onsubmit="return confirm('Delete this order?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
                 </tr>
                 {% empty %}
                 <tr><td colspan="9" class="text-center">No orders found.</td></tr>

@@ -6,32 +6,26 @@
 <div class="card shadow-sm border-0 mb-3">
     <div class="card-header"><strong>Filter Payments</strong></div>
     <div class="card-body">
-        <form method="get" class="row g-2">
-            <div class="col-md-3">
-                <label class="form-label">Week Start (manual)</label>
-                <input type="date" name="week_start" value="{{ week_start }}" class="form-control">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Customer</label>
+                <select name="customer_id" class="form-select">
+                    <option value="">All customers</option>
+                    {% for customer in customers %}
+                    <option value="{{ customer.id }}" {% if customer.id|stringformat:"s" == customer_id %}selected{% endif %}>{{ customer.name }}</option>
+                    {% endfor %}
+                </select>
             </div>
-            <div class="col-md-3">
-                <label class="form-label">Week End (manual)</label>
-                <input type="date" name="week_end" value="{{ week_end }}" class="form-control">
+            <div class="col-md-4">
+                <label class="form-label">Report Period</label>
+                <select name="period" class="form-select">
+                    <option value="daily" {% if period == 'daily' %}selected{% endif %}>Daily</option>
+                    <option value="weekly" {% if period == 'weekly' %}selected{% endif %}>Weekly</option>
+                    <option value="monthly" {% if period == 'monthly' %}selected{% endif %}>Monthly</option>
+                    <option value="yearly" {% if period == 'yearly' %}selected{% endif %}>Yearly</option>
+                </select>
             </div>
-            <div class="col-md-3">
-                <label class="form-label">Month (manual)</label>
-                <input type="month" name="month" value="{{ month }}" class="form-control">
-            </div>
-            <div class="col-md-3">
-                <label class="form-label">Year (manual)</label>
-                <input type="number" name="year" value="{{ year }}" class="form-control" placeholder="2026" min="2000" max="2100">
-            </div>
-            <div class="col-md-3">
-                <label class="form-label">Delivery Start Date</label>
-                <input type="date" name="start_date" value="{{ start_date }}" class="form-control">
-            </div>
-            <div class="col-md-3">
-                <label class="form-label">Delivery End Date</label>
-                <input type="date" name="end_date" value="{{ end_date }}" class="form-control">
-            </div>
-            <div class="col-md-3 d-flex align-items-end gap-2">
+            <div class="col-md-4 d-flex gap-2">
                 <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
                 <a href="{% url 'payment_report' %}" class="btn btn-outline-secondary w-100">Reset</a>
             </div>
@@ -49,6 +43,13 @@
     <div class="card-header"><strong>Payment & Sales Graph (Delivery Date)</strong></div>
     <div class="card-body">
         <canvas id="paymentChart" height="90"></canvas>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-header"><strong>Progress Report ({{ period|capfirst }})</strong></div>
+    <div class="card-body">
+        <canvas id="progressChart" height="90"></canvas>
     </div>
 </div>
 
@@ -148,14 +149,32 @@
 const labels = {{ chart_labels_json|safe }};
 const paidSeries = {{ chart_paid_json|safe }};
 const salesSeries = {{ chart_sales_json|safe }};
+const progressLabels = {{ progress_labels_json|safe }};
+const progressSeries = {{ progress_amount_json|safe }};
 const ctx = document.getElementById("paymentChart");
 new Chart(ctx, {
   type: "line",
   data: {
     labels: labels,
     datasets: [
-      { label: "Received Payment", data: paidSeries, borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.15)", tension: 0.25, fill: true },
-      { label: "Total Sales", data: salesSeries, borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.15)", tension: 0.25, fill: true }
+      { label: "Received Payment", data: paidSeries, borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.18)", tension: 0.25, fill: true },
+      { label: "Total Sales", data: salesSeries, borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.18)", tension: 0.25, fill: true }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: "top" } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+const progressCtx = document.getElementById("progressChart");
+new Chart(progressCtx, {
+  type: "bar",
+  data: {
+    labels: progressLabels,
+    datasets: [
+      { label: "Received Payment", data: progressSeries, backgroundColor: "rgba(59,130,246,0.7)", borderColor: "#2563eb", borderWidth: 1, borderRadius: 10 }
     ]
   },
   options: {

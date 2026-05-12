@@ -14,14 +14,21 @@
             <div class="col-md-3"><button class="btn btn-dark w-100">Search</button></div>
         </form>
         <table class="table table-hover align-middle">
-            <thead><tr><th>Name</th><th>Phone</th><th>Address</th><th></th></tr></thead>
+            <thead><tr><th>Name</th><th>Phone</th><th>Address</th><th>Actions</th></tr></thead>
             <tbody>
                 {% for customer in customers %}
                 <tr>
                     <td>{{ customer.name }}</td>
                     <td>{{ customer.phone }}</td>
                     <td>{{ customer.address }}</td>
-                    <td><a href="{% url 'customer_detail' customer.pk %}" class="btn btn-outline-primary btn-sm">History</a></td>
+                    <td>
+                        <a href="{% url 'customer_detail' customer.pk %}" class="btn btn-outline-primary btn-sm me-1">History</a>
+                        <a href="{% url 'customer_edit' customer.pk %}" class="btn btn-outline-secondary btn-sm me-1">Edit</a>
+                        <form method="post" action="{% url 'customer_delete' customer.pk %}" class="d-inline" onsubmit="return confirm('Delete this customer?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
                 </tr>
                 {% empty %}
                 <tr><td colspan="4" class="text-center">No customers found.</td></tr>
