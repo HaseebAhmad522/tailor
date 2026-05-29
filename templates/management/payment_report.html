@@ -40,20 +40,6 @@
 </div>
 
 <div class="card shadow-sm border-0 mb-3">
-    <div class="card-header"><strong>Payment & Sales Graph (Delivery Date)</strong></div>
-    <div class="card-body">
-        <canvas id="paymentChart" height="90"></canvas>
-    </div>
-</div>
-
-<div class="card shadow-sm border-0 mb-3">
-    <div class="card-header"><strong>Progress Report ({{ period|capfirst }})</strong></div>
-    <div class="card-body">
-        <canvas id="progressChart" height="90"></canvas>
-    </div>
-</div>
-
-<div class="card shadow-sm border-0 mb-3">
     <div class="card-header"><strong>Date-wise Sales & Payment Records</strong></div>
     <div class="card-body table-responsive">
         <table class="table table-hover align-middle">
@@ -88,7 +74,6 @@
         </table>
     </div>
 </div>
-
 <div class="row g-3">
     <div class="col-md-4">
         <div class="card shadow-sm border-0">
@@ -140,6 +125,20 @@
                 </table>
             </div>
         </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-header"><strong>Payment & Sales Graph (Delivery Date)</strong></div>
+    <div class="card-body">
+        <canvas id="paymentChart" height="90"></canvas>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-header"><strong>Progress Report ({{ period|capfirst }})</strong></div>
+    <div class="card-body">
+        <canvas id="progressChart" height="90"></canvas>
     </div>
 </div>
 {% endblock %}

@@ -8,15 +8,22 @@
                 <h5 class="mb-0">Create Account</h5>
             </div>
             <div class="card-body">
+                {% if first_user %}
+                <div class="alert alert-info">First account created here will be an admin account with full access.</div>
+                {% endif %}
                 <form method="post">
                     {% csrf_token %}
                     <div class="row">
-                        <div class="col-md-6 mb-3">{{ form.username.label_tag }} {{ form.username }} {{ form.username.errors }}</div>
-                        <div class="col-md-6 mb-3">{{ form.email.label_tag }} {{ form.email }} {{ form.email.errors }}</div>
                         <div class="col-md-6 mb-3">{{ form.first_name.label_tag }} {{ form.first_name }} {{ form.first_name.errors }}</div>
                         <div class="col-md-6 mb-3">{{ form.last_name.label_tag }} {{ form.last_name }} {{ form.last_name.errors }}</div>
+                        <div class="col-md-12 mb-3">{{ form.username.label_tag }} {{ form.username }} {{ form.username.errors }}</div>
                         <div class="col-md-6 mb-3">{{ form.password1.label_tag }} {{ form.password1 }} {{ form.password1.errors }}</div>
                         <div class="col-md-6 mb-3">{{ form.password2.label_tag }} {{ form.password2 }} {{ form.password2.errors }}</div>
+                        {% if show_role %}
+                        <div class="col-md-12 mb-3">{{ form.role.label_tag }} {{ form.role }} {{ form.role.errors }}
+                            <div class="form-text">{{ form.role.help_text }}</div>
+                        </div>
+                        {% endif %}
                     </div>
                     <button class="btn btn-primary w-100" type="submit">Sign Up</button>
                 </form>

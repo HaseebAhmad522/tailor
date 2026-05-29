@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load custom_tags %}
 
 {% block page_title %}Customers{% endblock %}
 
@@ -10,7 +11,7 @@
     </div>
     <div class="card-body">
         <form method="get" class="row g-2 mb-3">
-            <div class="col-md-9"><input type="text" class="form-control" name="q" value="{{ q }}" placeholder="Search by name or phone"></div>
+            <div class="col-md-9"><input type="text" class="form-control" name="q" value="{{ q }}" placeholder="Search by name start or phone"></div>
             <div class="col-md-3"><button class="btn btn-dark w-100">Search</button></div>
         </form>
         <table class="table table-hover align-middle">
@@ -18,7 +19,7 @@
             <tbody>
                 {% for customer in customers %}
                 <tr>
-                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.name|highlight_prefix:q }}</td>
                     <td>{{ customer.phone }}</td>
                     <td>{{ customer.address }}</td>
                     <td>

@@ -53,25 +53,170 @@ class Order(models.Model):
         return f"{self.customer.name} - {self.get_category_display()}"
 
 
-class ShalwarKameez(models.Model):
-    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="shalwar_kameez")
-    chest = models.FloatField()
-    shoulder = models.FloatField()
-    sleeve_length = models.FloatField()
-    kameez_length = models.FloatField()
-    shalwar_length = models.FloatField()
+class ShirtKameez(models.Model):
+    STITCHING_CHOICES = [
+        ("normal", "Normal"),
+        ("double", "Double"),
+        ("invisible", "Invisible"),
+    ]
+    COLLAR_STYLE_CHOICES = [
+        ("regular", "Regular"),
+        ("sherwani", "Sherwani"),
+        ("jewel", "Jewel"),
+    ]
+    BOTTOM_HEM_CHOICES = [
+        ("round", "Round"),
+        ("straight", "Straight"),
+    ]
+    FRONT_POCKET_CHOICES = [
+        ("round", "Round"),
+        ("straight", "Straight"),
+        ("cross", "Cross"),
+    ]
+    SIDE_POCKET_CHOICES = [
+        ("one", "One"),
+        ("two", "Two"),
+    ]
+    CUFF_STYLE_CHOICES = [
+        ("regular", "Regular"),
+        ("round", "Round"),
+        ("double", "Double"),
+    ]
+    FRONT_PLATE_STYLE_CHOICES = [
+        ("regular", "Regular"),
+        ("double", "Double"),
+    ]
+    BUTTON_CHOICES = [
+        ("coloured", "Coloured"),
+        ("metal", "Metal"),
+        ("press", "Press"),
+        ("fabric", "Fabric"),
+    ]
+
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="shirt_kameez")
+    length = models.FloatField(default=0.0)
+    sleeves = models.FloatField(default=0.0)
+    shoulder = models.FloatField(default=0.0)
+    chest = models.FloatField(default=0.0)
+    waist = models.FloatField(default=0.0)
+    hip = models.FloatField(default=0.0)
+    collar = models.FloatField(default=0.0)
+    cuff = models.FloatField(default=0.0)
+    front_plate = models.FloatField(default=0.0)
+    stitching = models.CharField(max_length=12, choices=STITCHING_CHOICES, default="normal")
+    collar_style = models.CharField(max_length=10, choices=COLLAR_STYLE_CHOICES, default="regular")
+    bottom_hem = models.CharField(max_length=10, choices=BOTTOM_HEM_CHOICES, default="round")
+    front_pocket = models.CharField(max_length=10, choices=FRONT_POCKET_CHOICES, default="round")
+    side_pocket = models.CharField(max_length=5, choices=SIDE_POCKET_CHOICES, default="one")
+    cuff_style = models.CharField(max_length=10, choices=CUFF_STYLE_CHOICES, default="regular")
+    front_plate_style = models.CharField(max_length=10, choices=FRONT_PLATE_STYLE_CHOICES, default="regular")
+    buttons = models.CharField(max_length=10, choices=BUTTON_CHOICES, default="coloured")
+    comment = models.TextField(blank=True, default="")
+
+    def __str__(self):
+        return f"{self.order.customer.name} - Shirt/Kameez"
 
 
-class PantCoat(models.Model):
-    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="pant_coat")
-    chest = models.FloatField()
-    waist = models.FloatField()
-    coat_length = models.FloatField()
-    pant_length = models.FloatField()
+class ShalwarTrouser(models.Model):
+    BOTTOM_STYLE_CHOICES = [
+        ("simple", "Simple"),
+        ("embroidery", "Embroidery"),
+    ]
+    POCKET_CHOICES = [
+        ("yes", "Yes"),
+        ("no", "No"),
+    ]
+
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="shalwar_trouser")
+    length = models.FloatField(default=0.0)
+    bottom_size = models.FloatField(default=0.0)
+    bottom_style = models.CharField(max_length=12, choices=BOTTOM_STYLE_CHOICES, default="simple")
+    thigh = models.FloatField(default=0.0)
+    hip = models.FloatField(default=0.0)
+    pocket = models.CharField(max_length=3, choices=POCKET_CHOICES, default="yes")
+
+    def __str__(self):
+        return f"{self.order.customer.name} - Shalwar/Trouser"
 
 
-class DulhaDress(models.Model):
-    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="dulha_dress")
-    chest = models.FloatField()
-    waist = models.FloatField()
-    sherwani_length = models.FloatField()
+class Coat(models.Model):
+    COAT_STYLE_CHOICES = [
+        ("single_breast", "Single Breast"),
+        ("double_breast", "Double Breast"),
+    ]
+    LAPEL_STYLE_CHOICES = [
+        ("peak", "Peak"),
+        ("notch", "Notch"),
+    ]
+    COAT_VENT_CHOICES = [
+        ("no", "No"),
+        ("single", "Single"),
+        ("double", "Double"),
+    ]
+    FRONT_BUTTONS_CHOICES = [
+        ("one", "One"),
+        ("two", "Two"),
+        ("three", "Three"),
+    ]
+
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="coat")
+    length = models.FloatField(default=0.0)
+    shoulder = models.FloatField(default=0.0)
+    sleeves = models.FloatField(default=0.0)
+    chest = models.FloatField(default=0.0)
+    waist = models.FloatField(default=0.0)
+    hip = models.FloatField(default=0.0)
+    collar = models.FloatField(default=0.0)
+    coat_style = models.CharField(max_length=15, choices=COAT_STYLE_CHOICES, default="single_breast")
+    lapel_style = models.CharField(max_length=10, choices=LAPEL_STYLE_CHOICES, default="peak")
+    coat_vent = models.CharField(max_length=10, choices=COAT_VENT_CHOICES, default="no")
+    front_buttons = models.CharField(max_length=10, choices=FRONT_BUTTONS_CHOICES, default="one")
+    comment = models.TextField(blank=True, default="")
+
+    def __str__(self):
+        return f"{self.order.customer.name} - Coat"
+
+
+class Pant(models.Model):
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="pant")
+    length = models.FloatField(default=0.0)
+    waist = models.FloatField(default=0.0)
+    hip = models.FloatField(default=0.0)
+    thigh = models.FloatField(default=0.0)
+    bottom = models.FloatField(default=0.0)
+    fly = models.FloatField(default=0.0)
+
+    def __str__(self):
+        return f"{self.order.customer.name} - Pant"
+
+
+class WaistCoat(models.Model):
+    COLLAR_CHOICES = [
+        ("sherwani", "Sherwani"),
+        ("jewel", "Jewel"),
+    ]
+    LAPEL_STYLE_CHOICES = [
+        ("u", "U"),
+        ("v", "V"),
+        ("peak", "Peak"),
+        ("notch", "Notch"),
+    ]
+    COAT_VENT_CHOICES = [
+        ("no", "No"),
+        ("single", "Single"),
+        ("double", "Double"),
+    ]
+
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="waistcoat")
+    length = models.FloatField(default=0.0)
+    shoulder = models.FloatField(default=0.0)
+    chest = models.FloatField(default=0.0)
+    waist = models.FloatField(default=0.0)
+    hip = models.FloatField(default=0.0)
+    collar = models.CharField(max_length=10, choices=COLLAR_CHOICES, default="sherwani")
+    lapel_style = models.CharField(max_length=10, choices=LAPEL_STYLE_CHOICES, default="u")
+    coat_vent = models.CharField(max_length=10, choices=COAT_VENT_CHOICES, default="no")
+    comment = models.TextField(blank=True, default="")
+
+    def __str__(self):
+        return f"{self.order.customer.name} - WaistCoat"

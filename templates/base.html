@@ -39,9 +39,14 @@
                     <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
                     <a class="nav-link {% if 'customer' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'customer_list' %}">Customers</a>
                     <a class="nav-link {% if 'order' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'order_list' %}">Orders</a>
+                    {% if user.is_superuser %}
                     <a class="nav-link {% if 'payment' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'payment_report' %}">Payments</a>
+                    {% endif %}
                     <a class="nav-link" href="{% url 'customer_add' %}">Add Customer</a>
                     <a class="nav-link" href="{% url 'order_add' %}">Create Order</a>
+                    {% if user.is_superuser %}
+                    <a class="nav-link {% if request.resolver_match.url_name == 'signup' %}active{% endif %}" href="{% url 'signup' %}">Users</a>
+                    {% endif %}
                     <hr class="border-secondary">
                     <a class="nav-link" href="{% url 'logout' %}">Logout</a>
                 </nav>

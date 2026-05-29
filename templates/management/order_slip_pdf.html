@@ -39,26 +39,74 @@
 
     <div class="section">
         <h4>Measurements</h4>
-        {% if order.category == 'shalwar_kameez' and measurements %}
+        {% if order.category == 'shalwar_kameez' and shirt_measurements and shalwar_measurements %}
+        <h5>Shirt / Kameez</h5>
         <table>
-            <tr><th>Chest</th><td>{{ measurements.chest }}</td></tr>
-            <tr><th>Shoulder</th><td>{{ measurements.shoulder }}</td></tr>
-            <tr><th>Sleeve Length</th><td>{{ measurements.sleeve_length }}</td></tr>
-            <tr><th>Kameez Length</th><td>{{ measurements.kameez_length }}</td></tr>
-            <tr><th>Shalwar Length</th><td>{{ measurements.shalwar_length }}</td></tr>
+            <tr><th>Length</th><td>{{ shirt_measurements.length }}</td></tr>
+            <tr><th>Sleeves</th><td>{{ shirt_measurements.sleeves }}</td></tr>
+            <tr><th>Shoulder</th><td>{{ shirt_measurements.shoulder }}</td></tr>
+            <tr><th>Chest</th><td>{{ shirt_measurements.chest }}</td></tr>
+            <tr><th>Waist/Stomach</th><td>{{ shirt_measurements.waist }}</td></tr>
+            <tr><th>Hip</th><td>{{ shirt_measurements.hip }}</td></tr>
+            <tr><th>Collar</th><td>{{ shirt_measurements.collar }}</td></tr>
+            <tr><th>Cuff</th><td>{{ shirt_measurements.cuff }}</td></tr>
+            <tr><th>Front Plate</th><td>{{ shirt_measurements.front_plate }}</td></tr>
+            <tr><th>Stitching</th><td>{{ shirt_measurements.get_stitching_display }}</td></tr>
+            <tr><th>Collar Style</th><td>{{ shirt_measurements.get_collar_style_display }}</td></tr>
+            <tr><th>Bottom Hem</th><td>{{ shirt_measurements.get_bottom_hem_display }}</td></tr>
+            <tr><th>Front Pocket</th><td>{{ shirt_measurements.get_front_pocket_display }}</td></tr>
+            <tr><th>Side Pocket</th><td>{{ shirt_measurements.get_side_pocket_display }}</td></tr>
+            <tr><th>Cuff Style</th><td>{{ shirt_measurements.get_cuff_style_display }}</td></tr>
+            <tr><th>Front Plate Style</th><td>{{ shirt_measurements.get_front_plate_style_display }}</td></tr>
+            <tr><th>Buttons</th><td>{{ shirt_measurements.get_buttons_display }}</td></tr>
+            <tr><th>Comment</th><td>{{ shirt_measurements.comment|default:"-" }}</td></tr>
         </table>
-        {% elif order.category == 'pant_coat' and measurements %}
+        <h5>Shalwar / Trouser</h5>
         <table>
-            <tr><th>Chest</th><td>{{ measurements.chest }}</td></tr>
-            <tr><th>Waist</th><td>{{ measurements.waist }}</td></tr>
-            <tr><th>Coat Length</th><td>{{ measurements.coat_length }}</td></tr>
-            <tr><th>Pant Length</th><td>{{ measurements.pant_length }}</td></tr>
+            <tr><th>Length</th><td>{{ shalwar_measurements.length }}</td></tr>
+            <tr><th>Bottom Size</th><td>{{ shalwar_measurements.bottom_size }}</td></tr>
+            <tr><th>Bottom Style</th><td>{{ shalwar_measurements.get_bottom_style_display }}</td></tr>
+            <tr><th>Thigh</th><td>{{ shalwar_measurements.thigh }}</td></tr>
+            <tr><th>Hip</th><td>{{ shalwar_measurements.hip }}</td></tr>
+            <tr><th>Shalwar Pocket</th><td>{{ shalwar_measurements.get_pocket_display }}</td></tr>
         </table>
-        {% elif order.category == 'dulha_dress' and measurements %}
+        {% elif order.category == 'pant_coat' and coat_measurements and pant_measurements %}
+        <h5>Coat</h5>
         <table>
-            <tr><th>Chest</th><td>{{ measurements.chest }}</td></tr>
-            <tr><th>Waist</th><td>{{ measurements.waist }}</td></tr>
-            <tr><th>Sherwani Length</th><td>{{ measurements.sherwani_length }}</td></tr>
+            <tr><th>Length</th><td>{{ coat_measurements.length }}</td></tr>
+            <tr><th>Shoulder</th><td>{{ coat_measurements.shoulder }}</td></tr>
+            <tr><th>Sleeves</th><td>{{ coat_measurements.sleeves }}</td></tr>
+            <tr><th>Chest</th><td>{{ coat_measurements.chest }}</td></tr>
+            <tr><th>Waist</th><td>{{ coat_measurements.waist }}</td></tr>
+            <tr><th>Hip</th><td>{{ coat_measurements.hip }}</td></tr>
+            <tr><th>Collar</th><td>{{ coat_measurements.collar }}</td></tr>
+            <tr><th>Coat Style</th><td>{{ coat_measurements.get_coat_style_display }}</td></tr>
+            <tr><th>Lapel Style</th><td>{{ coat_measurements.get_lapel_style_display }}</td></tr>
+            <tr><th>Coat Vent</th><td>{{ coat_measurements.get_coat_vent_display }}</td></tr>
+            <tr><th>Front Buttons</th><td>{{ coat_measurements.get_front_buttons_display }}</td></tr>
+            <tr><th>Comment</th><td>{{ coat_measurements.comment|default:"-" }}</td></tr>
+        </table>
+        <h5>Pant</h5>
+        <table>
+            <tr><th>Length</th><td>{{ pant_measurements.length }}</td></tr>
+            <tr><th>Waist</th><td>{{ pant_measurements.waist }}</td></tr>
+            <tr><th>Hip</th><td>{{ pant_measurements.hip }}</td></tr>
+            <tr><th>Thigh</th><td>{{ pant_measurements.thigh }}</td></tr>
+            <tr><th>Bottom</th><td>{{ pant_measurements.bottom }}</td></tr>
+            <tr><th>Fly</th><td>{{ pant_measurements.fly }}</td></tr>
+        </table>
+        {% elif order.category == 'dulha_dress' and waistcoat_measurements %}
+        <h5>WaistCoat</h5>
+        <table>
+            <tr><th>Length</th><td>{{ waistcoat_measurements.length }}</td></tr>
+            <tr><th>Shoulder</th><td>{{ waistcoat_measurements.shoulder }}</td></tr>
+            <tr><th>Chest</th><td>{{ waistcoat_measurements.chest }}</td></tr>
+            <tr><th>Waist</th><td>{{ waistcoat_measurements.waist }}</td></tr>
+            <tr><th>Hip</th><td>{{ waistcoat_measurements.hip }}</td></tr>
+            <tr><th>Collar</th><td>{{ waistcoat_measurements.get_collar_display }}</td></tr>
+            <tr><th>Lapel Style</th><td>{{ waistcoat_measurements.get_lapel_style_display }}</td></tr>
+            <tr><th>Coat Vent</th><td>{{ waistcoat_measurements.get_coat_vent_display }}</td></tr>
+            <tr><th>Comment</th><td>{{ waistcoat_measurements.comment|default:"-" }}</td></tr>
         </table>
         {% else %}
         <p>No measurements found.</p>

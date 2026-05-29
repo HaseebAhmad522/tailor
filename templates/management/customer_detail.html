@@ -24,7 +24,16 @@
     <div class="card-header"><h6 class="mb-0">Orders</h6></div>
     <div class="card-body">
         <table class="table table-hover align-middle">
-            <thead><tr><th>Category</th><th>Status</th><th>Delivery</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Action</th></tr></thead>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Delivery</th>
+                    <th>Total</th>
+                    {% if user.is_superuser %}<th>Paid</th><th>Remaining</th>{% endif %}
+                    <th>Action</th>
+                </tr>
+            </thead>
             <tbody>
                 {% for order in orders %}
                 <tr>
@@ -32,8 +41,7 @@
                     <td>{{ order.get_status_display }}</td>
                     <td>{{ order.delivery_date }}</td>
                     <td>{{ order.total_amount }}</td>
-                    <td>{{ order.paid_amount }}</td>
-                    <td>{{ order.remaining_amount }}</td>
+                    {% if user.is_superuser %}<td>{{ order.paid_amount }}</td><td>{{ order.remaining_amount }}</td>{% endif %}
                     <td><a href="{% url 'order_detail' order.pk %}" class="btn btn-outline-primary btn-sm">View</a></td>
                 </tr>
                 {% empty %}

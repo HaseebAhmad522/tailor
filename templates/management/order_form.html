@@ -14,34 +14,95 @@
                 <div class="col-md-6 mb-2">{{ form.category.label_tag }} {{ form.category }}</div>
                 <div class="col-md-4 mb-2">{{ form.status.label_tag }} {{ form.status }}</div>
                 <div class="col-md-4 mb-2">{{ form.total_amount.label_tag }} {{ form.total_amount }}</div>
+                {% if user.is_superuser %}
                 <div class="col-md-4 mb-2">{{ form.paid_amount.label_tag }} {{ form.paid_amount }}</div>
                 <div class="col-md-6 mb-2">{{ form.payment_method.label_tag }} {{ form.payment_method }}</div>
+                {% endif %}
                 <div class="col-md-6 mb-2">{{ form.delivery_date.label_tag }} {{ form.delivery_date }}</div>
             </div>
             <hr>
             <h6>Measurements</h6>
             <div id="sk" class="d-none">
+                <h6>Shirt / Kameez Size</h6>
                 <div class="row">
-                    <div class="col-md-4 mb-2">{{ form.sk_chest.label_tag }} {{ form.sk_chest }} {{ form.sk_chest.errors }}</div>
-                    <div class="col-md-4 mb-2">{{ form.sk_shoulder.label_tag }} {{ form.sk_shoulder }} {{ form.sk_shoulder.errors }}</div>
-                    <div class="col-md-4 mb-2">{{ form.sk_sleeve_length.label_tag }} {{ form.sk_sleeve_length }} {{ form.sk_sleeve_length.errors }}</div>
-                    <div class="col-md-6 mb-2">{{ form.sk_kameez_length.label_tag }} {{ form.sk_kameez_length }} {{ form.sk_kameez_length.errors }}</div>
-                    <div class="col-md-6 mb-2">{{ form.sk_shalwar_length.label_tag }} {{ form.sk_shalwar_length }} {{ form.sk_shalwar_length.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_length.label_tag }} {{ form.sk_length }} {{ form.sk_length.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_sleeves.label_tag }} {{ form.sk_sleeves }} {{ form.sk_sleeves.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_shoulder.label_tag }} {{ form.sk_shoulder }} {{ form.sk_shoulder.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_chest.label_tag }} {{ form.sk_chest }} {{ form.sk_chest.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_waist.label_tag }} {{ form.sk_waist }} {{ form.sk_waist.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_hip.label_tag }} {{ form.sk_hip }} {{ form.sk_hip.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_collar.label_tag }} {{ form.sk_collar }} {{ form.sk_collar.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_cuff.label_tag }} {{ form.sk_cuff }} {{ form.sk_cuff.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.sk_front_plate.label_tag }} {{ form.sk_front_plate }} {{ form.sk_front_plate.errors }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-md-4 mb-2">{{ form.sk_stitching.label_tag }} {{ form.sk_stitching }} {{ form.sk_stitching.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_collar_style.label_tag }} {{ form.sk_collar_style }} {{ form.sk_collar_style.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_bottom_hem.label_tag }} {{ form.sk_bottom_hem }} {{ form.sk_bottom_hem.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_front_pocket.label_tag }} {{ form.sk_front_pocket }} {{ form.sk_front_pocket.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_side_pocket.label_tag }} {{ form.sk_side_pocket }} {{ form.sk_side_pocket.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_cuff_style.label_tag }} {{ form.sk_cuff_style }} {{ form.sk_cuff_style.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_front_plate_style.label_tag }} {{ form.sk_front_plate_style }} {{ form.sk_front_plate_style.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.sk_buttons.label_tag }} {{ form.sk_buttons }} {{ form.sk_buttons.errors }}</div>
+                    <div class="col-md-12 mb-2">{{ form.sk_comment.label_tag }} {{ form.sk_comment }} {{ form.sk_comment.errors }}</div>
+                </div>
+                <hr>
+                <h6>Shalwar / Trouser Size</h6>
+                <div class="row">
+                    <div class="col-md-4 mb-2">{{ form.st_length.label_tag }} {{ form.st_length }} {{ form.st_length.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.st_bottom_size.label_tag }} {{ form.st_bottom_size }} {{ form.st_bottom_size.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.st_bottom_style.label_tag }} {{ form.st_bottom_style }} {{ form.st_bottom_style.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.st_thigh.label_tag }} {{ form.st_thigh }} {{ form.st_thigh.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.st_hip.label_tag }} {{ form.st_hip }} {{ form.st_hip.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.st_pocket.label_tag }} {{ form.st_pocket }} {{ form.st_pocket.errors }}</div>
                 </div>
             </div>
             <div id="pc" class="d-none">
+                <h6>Coat Size</h6>
                 <div class="row">
-                    <div class="col-md-3 mb-2">{{ form.pc_chest.label_tag }} {{ form.pc_chest }} {{ form.pc_chest.errors }}</div>
-                    <div class="col-md-3 mb-2">{{ form.pc_waist.label_tag }} {{ form.pc_waist }} {{ form.pc_waist.errors }}</div>
-                    <div class="col-md-3 mb-2">{{ form.pc_coat_length.label_tag }} {{ form.pc_coat_length }} {{ form.pc_coat_length.errors }}</div>
-                    <div class="col-md-3 mb-2">{{ form.pc_pant_length.label_tag }} {{ form.pc_pant_length }} {{ form.pc_pant_length.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.coat_length.label_tag }} {{ form.coat_length }} {{ form.coat_length.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.coat_shoulder.label_tag }} {{ form.coat_shoulder }} {{ form.coat_shoulder.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.coat_sleeves.label_tag }} {{ form.coat_sleeves }} {{ form.coat_sleeves.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.coat_chest.label_tag }} {{ form.coat_chest }} {{ form.coat_chest.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.coat_waist.label_tag }} {{ form.coat_waist }} {{ form.coat_waist.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.coat_hip.label_tag }} {{ form.coat_hip }} {{ form.coat_hip.errors }}</div>
+                    <div class="col-md-3 mb-2">{{ form.coat_collar.label_tag }} {{ form.coat_collar }} {{ form.coat_collar.errors }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-md-4 mb-2">{{ form.coat_style.label_tag }} {{ form.coat_style }} {{ form.coat_style.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.coat_lapel_style.label_tag }} {{ form.coat_lapel_style }} {{ form.coat_lapel_style.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.coat_vent.label_tag }} {{ form.coat_vent }} {{ form.coat_vent.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.coat_front_buttons.label_tag }} {{ form.coat_front_buttons }} {{ form.coat_front_buttons.errors }}</div>
+                    <div class="col-md-12 mb-2">{{ form.coat_comment.label_tag }} {{ form.coat_comment }} {{ form.coat_comment.errors }}</div>
+                </div>
+                <hr>
+                <h6>Pant Size</h6>
+                <div class="row">
+                    <div class="col-md-4 mb-2">{{ form.pant_length.label_tag }} {{ form.pant_length }} {{ form.pant_length.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.pant_waist.label_tag }} {{ form.pant_waist }} {{ form.pant_waist.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.pant_hip.label_tag }} {{ form.pant_hip }} {{ form.pant_hip.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.pant_thigh.label_tag }} {{ form.pant_thigh }} {{ form.pant_thigh.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.pant_bottom.label_tag }} {{ form.pant_bottom }} {{ form.pant_bottom.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.pant_fly.label_tag }} {{ form.pant_fly }} {{ form.pant_fly.errors }}</div>
                 </div>
             </div>
             <div id="dd" class="d-none">
+                <h6>WaistCoat Size</h6>
                 <div class="row">
-                    <div class="col-md-4 mb-2">{{ form.dd_chest.label_tag }} {{ form.dd_chest }} {{ form.dd_chest.errors }}</div>
-                    <div class="col-md-4 mb-2">{{ form.dd_waist.label_tag }} {{ form.dd_waist }} {{ form.dd_waist.errors }}</div>
-                    <div class="col-md-4 mb-2">{{ form.dd_sherwani_length.label_tag }} {{ form.dd_sherwani_length }} {{ form.dd_sherwani_length.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.wc_length.label_tag }} {{ form.wc_length }} {{ form.wc_length.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.wc_shoulder.label_tag }} {{ form.wc_shoulder }} {{ form.wc_shoulder.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.wc_chest.label_tag }} {{ form.wc_chest }} {{ form.wc_chest.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.wc_waist.label_tag }} {{ form.wc_waist }} {{ form.wc_waist.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.wc_hip.label_tag }} {{ form.wc_hip }} {{ form.wc_hip.errors }}</div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-md-4 mb-2">{{ form.wc_collar.label_tag }} {{ form.wc_collar }} {{ form.wc_collar.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.wc_lapel_style.label_tag }} {{ form.wc_lapel_style }} {{ form.wc_lapel_style.errors }}</div>
+                    <div class="col-md-4 mb-2">{{ form.wc_coat_vent.label_tag }} {{ form.wc_coat_vent }} {{ form.wc_coat_vent.errors }}</div>
+                    <div class="col-md-12 mb-2">{{ form.wc_comment.label_tag }} {{ form.wc_comment }} {{ form.wc_comment.errors }}</div>
                 </div>
             </div>
             <button class="btn btn-success" type="submit">Save Order</button>
